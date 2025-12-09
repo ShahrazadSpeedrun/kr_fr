@@ -17,7 +17,7 @@ export default function Home() {
           `http://localhost:8999/post/get-posts?page=${page}&pageSize=${pageSize}`
         );
 
-        if (!res.ok) {
+        if (!res.ok) {``
           const data = await res.json().catch(() => ({}));
           throw new Error(data.message || "Failed to load posts");
         }
@@ -39,20 +39,20 @@ export default function Home() {
     <>
       <Navbar />
 
-      <div id="home" className="page-wrapper">
-        <div className="page-box">
-          <h1>Posts</h1>
+      <div className="w-full min-h-[calc(100vh-50px)] flex justify-center pt-6 px-4">
+        <div className="w-full max-w-2xl border border-black p-6 bg-white rounded">
+          <h1 className="text-2xl font-bold mb-4">Posts</h1>
 
-          {error && <p style={{ color: "red", fontSize: "12px" }}>{error}</p>}
+          {error && <p className="text-red-600 text-sm mb-3">{error}</p>}
 
           {posts.length === 0 ? (
-            <p className="notice">No posts found.</p>
+            <p className="text-gray-700">No posts found.</p>
           ) : (
-            <div className="post-list">
+            <div className="space-y-4">
               {posts.map((post) => (
                 <div
                   key={post.id}
-                  className="post-item"
+                  className="border border-black p-4 cursor-pointer rounded hover:bg-gray-50 transition"
                   onClick={() =>
                     navigate(`/post/${post.id}`, {
                       state: {
@@ -63,17 +63,16 @@ export default function Home() {
                       },
                     })
                   }
-                  style={{ cursor: "pointer" }}
                 >
-                  <h2>{post.title}</h2>
+                  <h2 className="text-lg font-semibold mb-2">{post.title}</h2>
 
-                  <p className="short-text">
+                  <p className="text-sm text-gray-800 mb-2">
                     {post.description.length > 120
                       ? post.description.slice(0, 120) + "..."
                       : post.description}
                   </p>
 
-                  <p className="date">
+                  <p className="text-xs text-gray-500">
                     {new Date(post.created_at).toLocaleString()}
                   </p>
                 </div>
@@ -81,12 +80,17 @@ export default function Home() {
             </div>
           )}
 
-          <div className="pagination">
+          {/* Pagination */}
+          <div className="flex flex-wrap gap-2 mt-6">
             {Array.from({ length: totalPages }, (_, i) => i + 1).map((num) => (
               <button
                 key={num}
                 onClick={() => setPage(num)}
-                className={page === num ? "active-page" : ""}
+                className={`px-3 py-1 border border-black rounded transition ${
+                  page === num
+                    ? "bg-black text-white"
+                    : "bg-white text-black hover:bg-gray-100"
+                }`}
               >
                 {num}
               </button>
@@ -94,80 +98,6 @@ export default function Home() {
           </div>
         </div>
       </div>
-
-      <style>{`
-        body, html {
-          margin: 0;
-          height: 100%;
-          font-family: sans-serif;
-        }
-
-        .page-wrapper {
-          width: 100%;
-          min-height: calc(100vh - 50px);
-          display: flex;
-          justify-content: center;
-          align-items: flex-start;
-          padding-top: 20px;
-        }
-
-        .page-box {
-          padding: 20px;
-          border: 1px solid #000;
-          width: 700px;
-          box-sizing: border-box;
-        }
-
-        .post-list {
-          margin-top: 10px;
-          width: 100%;
-        }
-
-        .post-item {
-          border: 1px solid #000;
-          padding: 15px;
-          margin-bottom: 15px;
-          width: 100%;
-          box-sizing: border-box;
-        }
-
-        .post-item h2 {
-          font-size: 18px;
-          margin: 0 0 8px 0;
-        }
-
-        .short-text {
-          margin: 5px 0;
-          font-size: 14px;
-          line-height: 1.3;
-          overflow: hidden;
-        }
-
-        .date {
-          font-size: 11px;
-          color: #555;
-        }
-
-        .pagination {
-          margin-top: 15px;
-          display: flex;
-          gap: 5px;
-          flex-wrap: wrap;
-        }
-
-        .pagination button {
-          border: 1px solid #000;
-          padding: 5px 10px;
-          cursor: pointer;
-          background: white;
-          font-size: 13px;
-        }
-
-        .active-page {
-          background: black !important;
-          color: white !important;
-        }
-      `}</style>
     </>
   );
 }

@@ -7,138 +7,86 @@ export default function Login() {
   const [error, setError] = useState("");
   const navigate = useNavigate();
 
-const handleSubmit = async (e) => {
-  e.preventDefault();
-  setError("");
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setError("");
 
-  try {
-    const res = await fetch("http://localhost:8999/user/signin", {
-      method: "POST",
-      credentials: "include",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email, password }),
-    });
+    try {
+      const res = await fetch("http://localhost:8999/user/signin", {
+        method: "POST",
+        credentials: "include",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password }),
+      });
 
-    if (!res.ok) {
-      const errorData = await res.json();
-      throw new Error(errorData.message || "Login failed");
+      if (!res.ok) {
+        const errorData = await res.json();
+        throw new Error(errorData.message || "Login failed");
+      }
+
+      const data = await res.json();
+
+      if (!data.success || !data.token) {
+        throw new Error(data.message || "Login failed: no token received");
+      }
+
+      navigate("/");
+    } catch (err) {
+      setError(err.message);
     }
-
-    const data = await res.json();
-
-    if (!data.success || !data.token) {
-      throw new Error(data.message || "Login failed: no token received");
-    }
-
-    navigate("/");
-  } catch (err) {
-    setError(err.message);
-  }
-};
+  };
 
   return (
-    <>
-      <div id="login" className="login-wrapper">
-        <div className="login-box">
-          <h1>Login</h1>
+    <div className="w-full h-screen flex justify-center items-center bg-gray-50">
+      <div className="bg-white border border-black p-6 w-80 rounded-md shadow-md">
+        <h1 className="text-xl font-bold mb-4 text-black text-center">Login</h1>
 
-          {error && <p style={{ color: "red", fontSize: "12px" }}>{error}</p>}
+        {error && <p className="text-red-600 text-sm mb-3">{error}</p>}
 
-          <form onSubmit={handleSubmit}>
-            <label>
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div>
+            <label className="block mb-1 text-black font-medium text-sm">
               Email
-              <input
-                type="text"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="anon@gmail.com"
-                required
-              />
             </label>
+            <input
+              type="text"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="anon@gmail.com"
+              required
+              className="w-full p-2 border border-black rounded-md text-black focus:outline-none focus:border-gray-700"
+            />
+          </div>
 
-            <label>
+          <div>
+            <label className="block mb-1 text-black font-medium text-sm">
               Password
-              <input
-                type="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="********"
-                required
-              />
             </label>
+            <input
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="********"
+              required
+              className="w-full p-2 border border-black rounded-md text-black focus:outline-none focus:border-gray-700"
+            />
+          </div>
 
-            <button type="submit">Enter</button>
-          </form>
+          <button
+            type="submit"
+            className="w-full py-2 mt-2 bg-white border border-black rounded-md text-black font-semibold hover:bg-gray-100 active:bg-gray-200 transition"
+          >
+            Enter
+          </button>
+        </form>
 
-          <p className="notice">
-            No account? <a href="/signup">Sign Up</a>
-          </p>
-        </div>
+        <p className="mt-4 text-sm text-gray-700 text-center">
+          No account?{" "}
+          <a href="/signup" className="text-blue-600 hover:underline">
+            Sign Up
+          </a>
+        </p>
       </div>
-
-      <style>{`
-        body, html {
-          height: 100%;
-          margin: 0;
-          font-family: sans-serif;
-          display: flex;
-          justify-content: center;
-          align-items: center;
-        }
-
-        .login-wrapper {
-          width: 100%;
-          height: 100%;
-          display: flex;
-          justify-content: center;
-          align-items: center;
-        }
-
-        .login-box {
-          padding: 20px;
-          border: 1px solid #000;
-          width: 250px;
-          text-align: center;
-        }
-
-        .login-box h1 {
-          font-size: 18px;
-          margin-bottom: 10px;
-        }
-
-        .login-box label {
-          display: block;
-          margin-bottom: 10px;
-          font-size: 14px;
-          text-align: left;
-        }
-
-        .login-box input {
-          width: 100%;
-          padding: 5px;
-          font-size: 14px;
-          border: 1px solid #000;
-          box-sizing: border-box;
-        }
-
-        .login-box button {
-          width: 100%;
-          padding: 7px;
-          font-size: 14px;
-          border: 1px solid #000;
-          cursor: pointer;
-        }
-
-        .notice {
-          margin-top: 10px;
-          font-size: 12px;
-        }
-
-        .notice a {
-          text-decoration: none;
-          color: blue;
-        }
-      `}</style>
-    </>
+    </div>
   );
 }

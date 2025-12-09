@@ -80,28 +80,39 @@ export default function CommentsList({ postId, onCommentAdded }) {
   };
 
   const CommentItem = ({ comment, depth = 0 }) => (
-    <div style={{ ...styles.commentWrapper, marginLeft: depth * 20 }}>
-      <div style={styles.commentBox} onClick={() => handleReplyClick(comment.id)}>
-        <div style={styles.commentUser}>User: {comment.username}</div>
-        <div style={styles.commentDate}>{new Date(comment.created_at).toLocaleString()}</div>
-        <p style={styles.commentText}>{comment.text}</p>
+    <div className={`mt-4`} style={{ marginLeft: depth * 20 }}>
+      <div
+        className="bg-white border border-black rounded-md p-3 cursor-pointer hover:bg-gray-50 transition"
+        onClick={() => handleReplyClick(comment.id)}
+      >
+        <div className="font-bold text-black">User: {comment.username}</div>
+        <div className="text-xs text-gray-500">
+          {new Date(comment.created_at).toLocaleString()}
+        </div>
+        <p className="mt-2 text-black">{comment.text}</p>
       </div>
 
       {replyingTo === comment.id && (
-        <div style={{ marginTop: 6 }}>
+        <div className="mt-2">
           <textarea
             value={replyText}
             onChange={(e) => setReplyText(e.target.value)}
             placeholder="Write your reply..."
             onFocus={() => setReplyFocused(true)}
             onBlur={() => setReplyFocused(false)}
-            style={{ ...styles.textarea, border: `1px solid ${replyFocused ? "#000" : "#ccc"}` }}
+            className={`w-full p-2 rounded-md resize-none outline-none text-black border transition duration-200 ${
+              replyFocused ? "border-black" : "border-gray-300"
+            }`}
           />
-          {replyError && <p style={styles.replyError}>{replyError}</p>}
+          {replyError && <p className="text-red-600 mt-1 text-sm">{replyError}</p>}
           <button
             onClick={() => handleReplySubmit(comment.id)}
             disabled={replyLoading}
-            style={styles.replyButton}
+            className={`mt-2 px-4 py-2 rounded-md border border-black font-semibold transition ${
+              replyLoading
+                ? "bg-gray-200 text-gray-600 cursor-not-allowed"
+                : "bg-white text-black hover:bg-gray-100 active:bg-gray-200"
+            }`}
           >
             {replyLoading ? "Sending..." : "Reply"}
           </button>
@@ -115,50 +126,18 @@ export default function CommentsList({ postId, onCommentAdded }) {
     </div>
   );
 
-  if (loading) return <p>Loading comments...</p>;
+  if (loading) return <p className="mt-4 text-gray-600">Loading comments...</p>;
 
   return (
-    <div style={styles.container}>
-      <h3 style={styles.header}>Comments ({comments.length})</h3>
+    <div className="mt-5">
+      <h3 className="text-lg font-semibold mb-3 text-black">
+        Comments ({comments.length})
+      </h3>
       {comments.length === 0 ? (
-        <p>No comments yet...</p>
+        <p className="text-gray-700">No comments yet...</p>
       ) : (
         comments.map((comment) => <CommentItem key={comment.id} comment={comment} />)
       )}
     </div>
   );
 }
-
-const styles = {
-  container: { marginTop: 20 },
-  header: { marginBottom: 12 },
-  commentWrapper: { marginTop: 14 },
-  commentBox: {
-    background: "#ffffff",
-    border: "1px solid #000",
-    borderRadius: 6,
-    padding: "10px 12px",
-    cursor: "pointer",
-  },
-  commentUser: { fontWeight: "bold" },
-  commentDate: { fontSize: 12, opacity: 0.6 },
-  commentText: { marginTop: 6, color: "#000" },
-  textarea: {
-    width: "100%",
-    padding: 6,
-    resize: "none",
-    borderRadius: 6,
-    outline: "none",
-    color: "#000",
-  },
-  replyError: { color: "red", marginTop: 4 },
-  replyButton: {
-    marginTop: 4,
-    padding: "6px 12px",
-    background: "#ffffff",
-    color: "#000",
-    border: "1px solid #000",
-    borderRadius: 6,
-    cursor: "pointer",
-  },
-};

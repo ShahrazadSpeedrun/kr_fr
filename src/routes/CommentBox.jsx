@@ -34,8 +34,8 @@ const CommentBox = ({ postId, onCommentCreated }) => {
   };
 
   return (
-    <div style={styles.container}>
-      <h3>Add a Comment</h3>
+    <div className="border border-gray-300 rounded-lg p-4 mt-5 bg-white">
+      <h3 className="text-lg font-semibold mb-2 text-black">Add a Comment</h3>
 
       <textarea
         value={text}
@@ -43,12 +43,22 @@ const CommentBox = ({ postId, onCommentCreated }) => {
         placeholder="Write your comment..."
         onFocus={() => setFocused(true)}
         onBlur={() => setFocused(false)}
-        style={{ ...styles.textarea, border: `2px solid ${focused ? "#000" : "#ccc"}` }}
+        className={`w-full p-2 h-20 mb-2 rounded-md bg-white text-black border transition duration-200 outline-none resize-none ${
+          focused ? "border-black" : "border-gray-300"
+        }`}
       />
 
-      {error && <p style={styles.error}>{error}</p>}
+      {error && <p className="text-red-600 mb-2 text-sm">{error}</p>}
 
-      <button onClick={handleCreateComment} disabled={loading} style={styles.button}>
+      <button
+        onClick={handleCreateComment}
+        disabled={loading}
+        className={`px-4 py-2 rounded-md border border-black transition font-semibold ${
+          loading
+            ? "bg-gray-200 text-gray-600 cursor-not-allowed"
+            : "bg-white text-black hover:bg-gray-100 active:bg-gray-200"
+        }`}
+      >
         {loading ? "Sending..." : "Post Comment"}
       </button>
     </div>
@@ -56,36 +66,3 @@ const CommentBox = ({ postId, onCommentCreated }) => {
 };
 
 export default CommentBox;
-
-const styles = {
-  container: {
-    border: "1px solid #ddd",
-    padding: "16px",
-    borderRadius: "8px",
-    marginTop: "20px",
-  },
-  textarea: {
-    width: "100%",
-    height: "70px",
-    padding: "8px",
-    resize: "none",
-    marginBottom: "10px",
-    backgroundColor: "#fff",
-    color: "#000",
-    borderRadius: "6px",
-    outline: "none",
-    transition: "border 0.2s ease",
-  },
-  error: {
-    color: "red",
-    marginBottom: "10px",
-  },
-  button: {
-    background: "#ffffffff",
-    color: "#000000ff",
-    padding: "8px 14px",
-    borderRadius: "6px",
-    border: "1px solid",
-    cursor: "pointer",
-  },
-};

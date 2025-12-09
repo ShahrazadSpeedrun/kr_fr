@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
+
 export default function Signup() {
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
@@ -18,132 +19,77 @@ export default function Signup() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ username, email, password }),
       });
-      
+
       if (!res.ok) {
         const data = await res.json().catch(() => ({}));
         throw new Error(data.message || "Signup failed");
       }
 
-
       navigate("/login");
-      
     } catch (err) {
       setError(err.message);
     }
   };
 
   return (
-    <>
-      <div id="signup" className="login-wrapper">
-        <div className="login-box">
-          <h1>Sign Up</h1>
+    <div className="w-full h-screen flex justify-center items-center bg-gray-50">
+      <div className="bg-white border border-black p-6 w-80 rounded-md shadow-md">
+        <h1 className="text-xl font-bold mb-4 text-black text-center">Sign Up</h1>
 
-          {error && <p style={{ color: "red", fontSize: "12px" }}>{error}</p>}
+        {error && <p className="text-red-600 text-sm mb-3">{error}</p>}
 
-          <form onSubmit={handleSubmit}>
-            <label>
-              Username
-              <input
-                type="text"
-                value={username}
-                onChange={(e) => setUsername(e.target.value)}
-                placeholder="anon"
-                required
-              />
-            </label>
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div>
+            <label className="block mb-1 text-black font-medium text-sm">Username</label>
+            <input
+              type="text"
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
+              placeholder="anon"
+              required
+              className="w-full p-2 border border-black rounded-md text-black focus:outline-none focus:border-gray-700"
+            />
+          </div>
 
-            <label>
-              Email
-              <input
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="anon@mail.com"
-                required
-              />
-            </label>
+          <div>
+            <label className="block mb-1 text-black font-medium text-sm">Email</label>
+            <input
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="anon@mail.com"
+              required
+              className="w-full p-2 border border-black rounded-md text-black focus:outline-none focus:border-gray-700"
+            />
+          </div>
 
-            <label>
-              Password
-              <input
-                type="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="********"
-                required
-              />
-            </label>
+          <div>
+            <label className="block mb-1 text-black font-medium text-sm">Password</label>
+            <input
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="********"
+              required
+              className="w-full p-2 border border-black rounded-md text-black focus:outline-none focus:border-gray-700"
+            />
+          </div>
 
-            <button type="submit">Register</button>
-          </form>
+          <button
+            type="submit"
+            className="w-full py-2 mt-2 bg-white border border-black rounded-md text-black font-semibold hover:bg-gray-100 active:bg-gray-200 transition"
+          >
+            Register
+          </button>
+        </form>
 
-          <p className="notice">
-            Already have an account? <a href="/login">Login</a>
-          </p>
-        </div>
+        <p className="mt-4 text-sm text-gray-700 text-center">
+          Already have an account?{" "}
+          <a href="/login" className="text-blue-600 hover:underline">
+            Login
+          </a>
+        </p>
       </div>
-
-      <style>{`
-        body, html {
-          height: 100%;
-          margin: 0;
-          font-family: sans-serif;
-          display: flex;
-          justify-content: center;
-          align-items: center;
-        }
-
-        .login-wrapper {
-          width: 100%;
-          height: 100%;
-          display: flex;
-          justify-content: center;
-          align-items: center;
-        }
-
-        .login-box {
-          padding: 20px;
-          border: 1px solid #000;
-          width: 250px;
-        }
-
-        .login-box h1 {
-          font-size: 18px;
-          margin-bottom: 10px;
-        }
-
-        .login-box label {
-          display: block;
-          margin-bottom: 10px;
-          font-size: 14px;
-        }
-
-        .login-box input {
-          width: 100%;
-          padding: 5px;
-          font-size: 14px;
-          border: 1px solid #000;
-          box-sizing: border-box;
-        }
-
-        .login-box button {
-          width: 100%;
-          padding: 7px;
-          font-size: 14px;
-          border: 1px solid #000;
-          cursor: pointer;
-        }
-
-        .notice {
-          margin-top: 10px;
-          font-size: 12px;
-        }
-
-        .notice a {
-          text-decoration: none;
-          color: blue;
-        }
-      `}</style>
-    </>
+    </div>
   );
 }

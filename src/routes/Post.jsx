@@ -3,7 +3,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import Navbar from "./Navbar";
 import LikeSection from "./LikeSection";
 import CommentBox from "./CommentBox";
-import CommentSection from "./CommentSection"
+import CommentSection from "./CommentSection";
 
 export default function Post() {
   const location = useLocation();
@@ -15,9 +15,14 @@ export default function Post() {
     return (
       <>
         <Navbar />
-        <div id="post" style={{ textAlign: "center", paddingTop: "20px" }}>
-          <p>No post data.</p>
-          <button onClick={() => navigate("/")}>Go back</button>
+        <div className="text-center pt-6">
+          <p className="text-gray-700">No post data.</p>
+          <button
+            onClick={() => navigate("/")}
+            className="mt-4 px-4 py-2 border border-black rounded bg-white hover:bg-gray-100 transition"
+          >
+            Go back
+          </button>
         </div>
       </>
     );
@@ -27,83 +32,43 @@ export default function Post() {
     <>
       <Navbar />
 
-      <div className="back-bar">
-        <button className="back-btn" onClick={() => navigate(-1)}>
+      {/* Back button */}
+      <div className="w-full flex justify-start px-6 mt-3">
+        <button
+          className="px-4 py-1.5 text-sm border border-black rounded bg-white hover:bg-gray-100 transition"
+          onClick={() => navigate(-1)}
+        >
           ← Back
         </button>
       </div>
 
-      <div id="post" className="post-wrapper">
-        <div className="post-box">
-          <h1>{post.title}</h1>
+      {/* Post container */}
+      <div className="w-full flex justify-center mt-4">
+        <div className="w-full max-w-2xl p-6 border border-black bg-white rounded">
+          
+          <h1 className="text-2xl font-bold mb-3">{post.title}</h1>
 
-          <p className="full-text">{post.description}</p>
+          <p className="text-[15px] leading-relaxed whitespace-pre-wrap mb-6 text-gray-900">
+            {post.description}
+          </p>
 
-          <p className="date">
+          <p className="text-xs text-gray-600 mb-4">
             Posted: {new Date(post.created_at).toLocaleString()}
           </p>
-        <LikeSection postId={post} />       
-        <CommentBox postId={post.id} onCommentCreated={(c) => console.log("new comment", c)} /> 
-        <CommentSection postId={post.id} />
+
+          {/* Like section */}
+          <LikeSection postId={post} />
+
+          {/* Comments */}
+          <CommentBox
+            postId={post.id}
+            onCommentCreated={(c) => console.log("new comment", c)}
+          />
+
+          <CommentSection postId={post.id} />
+
         </div>
       </div>
-
-      <style>{`
-        body {
-          margin: 0;
-          padding: 0;
-        }
-          
-        .back-bar {
-          width: 100%;
-          display: flex;
-          justify-content: flex-start;
-          padding-left: 20px;
-          margin-top: 5px; 
-        }
-
-        .back-btn {
-          border: 1px solid #000;
-          background: white;
-          padding: 5px 12px;
-          cursor: pointer;
-          font-size: 14px;
-        }
-
-        .back-btn:hover {
-          background: #eee;
-        }
-
-        .post-wrapper {
-          width: 100%;
-          display: flex;
-          justify-content: center;
-          padding-top: 0;
-        }
-
-        .post-box {
-          width: 700px;
-          padding: 20px;
-          border: 1px solid #000;
-        }
-
-        .post-box h1 {
-          font-size: 22px;
-          margin-bottom: 10px;
-        }
-
-        .full-text {
-          font-size: 15px;
-          line-height: 1.4;
-          margin-bottom: 20px;
-          white-space: pre-wrap;
-        }
-
-        .date {
-          font-size: 11px;
-          color: #555;
-        }
-      `}</style>
     </>
   );
 }
